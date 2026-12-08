@@ -1,0 +1,179 @@
+<!-- https://nellyi.com/swimsuit.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Swimsuit — Nelly Ihsayabok</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+    body { margin:0; background:#0d0d0d; color:#fff; font-family:Arial, sans-serif; }
+
+    header { text-align:center; padding:40px 20px; }
+    header h1 { font-size:42px; letter-spacing:3px; text-shadow:0 0 12px rgba(255,215,0,0.6); }
+    header p { font-size:18px; color:#ccc; margin-top:10px; }
+
+    .gallery {
+        max-width:1200px; margin:40px auto; padding:0 20px;
+        display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+        gap:25px;
+    }
+
+    .gallery img {
+        width:100%; border-radius:10px; object-fit:cover;
+        transition:0.3s ease;
+        cursor:pointer;
+    }
+    .gallery img:hover { transform:scale(1.03); box-shadow:0 0 20px rgba(255,215,0,0.4); }
+
+    .back-link { text-align:center; margin:50px 0 30px; }
+    .back-link a { color:#ffd700; font-size:20px; text-decoration:none; letter-spacing:1px; }
+
+    .last-updated {
+        text-align:center;
+        color:#888;
+        font-size:14px;
+        margin-top:20px;
+        margin-bottom:15px;
+    }
+
+    /* Full-Size Lightbox Overlay */
+    #lightbox {
+        display:none;
+        position:fixed;
+        inset:0;
+        background:rgba(0, 0, 0, 0.92);
+        z-index:10000;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+        box-sizing:border-box;
+    }
+    #lightbox.open {
+        display:flex;
+    }
+    #lightbox img {
+        max-width:95vw;
+        max-height:92vh;
+        width:auto;
+        height:auto;
+        border-radius:10px;
+        box-shadow:0 0 28px rgba(255,215,0,0.45);
+    }
+    #lightbox-close {
+        position:fixed;
+        top:18px;
+        right:26px;
+        font-size:38px;
+        line-height:1;
+        color:#ffd700;
+        cursor:pointer;
+        user-select:none;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Swimsuit</h1>
+    <p>Natural • Candid • Everyday Moments</p>
+</header>
+
+<div class="back-link">
+    <a href="gallery.html">← Back to Portfolio</a>
+</div>
+
+<div class="gallery">
+    <img src="./photos/swimsuit1.jpg">
+    <img src="./photos/swimsuit2.jpg">
+    <img src="./photos/swimsuit3.jpg">
+    <img src="./photos/swimsuit4.jpg">
+    <img src="./photos/swimsuit5.jpg">
+    <img src="./photos/swimsuit6.jpg">
+    <img src="./photos/swimsuit7.jpg">
+    <img src="./photos/swimsuit8.jpg">
+    <img src="./photos/swimsuit9.jpg">
+    <img src="./photos/swimsuit10.jpg">
+    <img src="./photos/swimsuit11.jpg">
+    <img src="./photos/swimsuit12.jpg">
+    <img src="./photos/swimsuit13.jpg">
+    <img src="./photos/swimsuit14.jpg">
+</div>
+
+<div class="back-link">
+    <a href="gallery.html">← Back to Portfolio</a>
+</div>
+
+<!-- FULL-SIZE LIGHTBOX MODAL -->
+<div id="lightbox" onclick="if (event.target === this) closeLightbox();">
+    <span id="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="" alt="Full Size Photo">
+</div>
+
+<!-- LAST UPDATED -->
+<div class="last-updated">
+    Last updated: December 8, 2026 at 4:50 PM MST
+</div>
+
+<!-- UNIVERSAL FOOTER + PER-PAGE COUNTER -->
+<div id="footer"></div>
+
+<script>
+  // Full-size photo click handler
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+
+  document.querySelectorAll(".gallery img").forEach(img => {
+    img.addEventListener("click", () => {
+      lightboxImg.src = img.src;
+      lightbox.classList.add("open");
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightboxImg.src = "";
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  // Footer + per-page counter
+  fetch('footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById('footer').innerHTML = html;
+
+      // NOW the footer exists — safe to run the counter per page
+      const domain = window.location.hostname.replace(/\./g, "_");
+      const page = window.location.pathname.replace(/\//g, "_") || "home";
+      const counterKey = "pv_" + domain + "_" + page;
+
+      let views = localStorage.getItem(counterKey);
+      views = views ? parseInt(views) + 1 : 1;
+      localStorage.setItem(counterKey, views);
+
+      const counterEl = document.getElementById("viewCounter");
+      if (counterEl) {
+        counterEl.innerText = "Views: " + views;
+      }
+    })
+    .catch(err => console.error("Footer failed to load:", err));
+</script>
+
+<!-- GOATCOUNTER (UNIFIED WITH JAMIESPAGES.GOATCOUNTER.COM) -->
+<script>
+  window.goatcounter = {
+    no_onload: true,
+    path: function(p) { return window.location.hostname + p; }
+  };
+</script>
+<script data-goatcounter="https://jamiespages.goatcounter.com/count"
+        async
+        src="//gc.zgo.at/count.js"
+        onload="if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count(); }"></script>
+
+</body>
+</html>
