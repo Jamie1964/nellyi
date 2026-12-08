@@ -1,5 +1,4 @@
-
-<!-- FILENAME: gallery.html -->
+<!-- https://nellyi.com/gallery.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +6,6 @@
 <title>Nelly Ihsayabok — Portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    
 <style>
     body {
         margin:0;
@@ -76,7 +74,7 @@
     /* Back Link */
     .back-link {
         text-align:center;
-        margin:50px 0;
+        margin:50px 0 30px;
     }
 
     .back-link a {
@@ -86,12 +84,13 @@
         letter-spacing:1px;
     }
 
-    footer {
+    /* Last Updated */
+    .last-updated {
         text-align:center;
-        padding:20px;
-        color:#666;
+        color:#888;
         font-size:14px;
-        margin-top:40px;
+        margin-top:20px;
+        margin-bottom:15px;
     }
 </style>
 </head>
@@ -103,7 +102,7 @@
     <p>Fashion • Beauty • Editorial • Lifestyle</p>
 </header>
 
-<!-- GALLERY GRID (FIXED WRAPPER) -->
+<!-- GALLERY GRID -->
 <div class="gallery">
 
     <div class="gallery-item">
@@ -140,9 +139,12 @@
     <a href="index.html">← Back to Home</a>
 </div>
 
-<!-- The container where your footer will load -->
-<div id="universal-footer"></div>
+<!-- LAST UPDATED -->
+<div class="last-updated">
+    Last updated: December 8, 2026 at 4:29 PM MST
+</div>
 
+<!-- UNIVERSAL FOOTER + PER-PAGE COUNTER -->
 <div id="footer"></div>
 
 <script>
@@ -151,7 +153,7 @@
     .then(html => {
       document.getElementById('footer').innerHTML = html;
 
-      // NOW the footer exists — safe to run the counter
+      // NOW the footer exists — safe to run the counter per page
       const domain = window.location.hostname.replace(/\./g, "_");
       const page = window.location.pathname.replace(/\//g, "_") || "home";
       const counterKey = "pv_" + domain + "_" + page;
@@ -160,20 +162,25 @@
       views = views ? parseInt(views) + 1 : 1;
       localStorage.setItem(counterKey, views);
 
-      document.getElementById("viewCounter").innerText = "Views: " + views;
+      const counterEl = document.getElementById("viewCounter");
+      if (counterEl) {
+        counterEl.innerText = "Views: " + views;
+      }
     })
     .catch(err => console.error("Footer failed to load:", err));
 </script>
 
+<!-- GOATCOUNTER (UNIFIED WITH JAMIESPAGES.GOATCOUNTER.COM) -->
+<script>
+  window.goatcounter = {
+    no_onload: true,
+    path: function(p) { return window.location.hostname + p; }
+  };
+</script>
+<script data-goatcounter="https://jamiespages.goatcounter.com/count"
+        async
+        src="//gc.zgo.at/count.js"
+        onload="if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count(); }"></script>
 
-
-
-
-
-
-
-
-
-    
 </body>
 </html>
