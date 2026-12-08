@@ -1,4 +1,4 @@
-<!-- FILENAME: beauty.html -->
+<!-- https://nellyi.com/beauty.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,10 +25,16 @@
     }
     .gallery img:hover { transform:scale(1.03); box-shadow:0 0 20px rgba(255,215,0,0.4); }
 
-    .back-link { text-align:center; margin:50px 0; }
+    .back-link { text-align:center; margin:50px 0 30px; }
     .back-link a { color:#ffd700; font-size:20px; text-decoration:none; letter-spacing:1px; }
 
-    footer { text-align:center; padding:20px; color:#666; font-size:14px; margin-top:40px; }
+    .last-updated {
+        text-align:center;
+        color:#888;
+        font-size:14px;
+        margin-top:20px;
+        margin-bottom:15px;
+    }
 </style>
 </head>
 
@@ -42,7 +48,7 @@
 <div class="back-link">
     <a href="gallery.html">← Back to Portfolio</a>
 </div>
-    
+
 <div class="gallery">
     <img src="./photos/beauty1.jpg">
     <img src="./photos/beauty2.jpg">
@@ -61,23 +67,25 @@
     <img src="./photos/beauty15.jpg">
     <img src="./photos/beauty16.jpg">
     <img src="./photos/beauty17.jpg">
-        <img src="./photos/beauty18.jpg">
-        <img src="./photos/beauty19.jpg">
-        <img src="./photos/beauty20.jpg">
-        <img src="./photos/beauty21.jpg">
-        <img src="./photos/beauty22.jpg">
-        <img src="./photos/beauty23.jpg">
-        <img src="./photos/beauty24.jpg">
-
+    <img src="./photos/beauty18.jpg">
+    <img src="./photos/beauty19.jpg">
+    <img src="./photos/beauty20.jpg">
+    <img src="./photos/beauty21.jpg">
+    <img src="./photos/beauty22.jpg">
+    <img src="./photos/beauty23.jpg">
+    <img src="./photos/beauty24.jpg">
 </div>
 
 <div class="back-link">
     <a href="gallery.html">← Back to Portfolio</a>
 </div>
 
-<!-- The container where your footer will load -->
-<div id="universal-footer"></div>
+<!-- LAST UPDATED -->
+<div class="last-updated">
+    Last updated: December 8, 2026 at 4:32 PM MST
+</div>
 
+<!-- UNIVERSAL FOOTER + PER-PAGE COUNTER -->
 <div id="footer"></div>
 
 <script>
@@ -86,7 +94,7 @@
     .then(html => {
       document.getElementById('footer').innerHTML = html;
 
-      // NOW the footer exists — safe to run the counter
+      // NOW the footer exists — safe to run the counter per page
       const domain = window.location.hostname.replace(/\./g, "_");
       const page = window.location.pathname.replace(/\//g, "_") || "home";
       const counterKey = "pv_" + domain + "_" + page;
@@ -95,13 +103,25 @@
       views = views ? parseInt(views) + 1 : 1;
       localStorage.setItem(counterKey, views);
 
-      document.getElementById("viewCounter").innerText = "Views: " + views;
+      const counterEl = document.getElementById("viewCounter");
+      if (counterEl) {
+        counterEl.innerText = "Views: " + views;
+      }
     })
     .catch(err => console.error("Footer failed to load:", err));
 </script>
 
-
-    
+<!-- GOATCOUNTER (UNIFIED WITH JAMIESPAGES.GOATCOUNTER.COM) -->
+<script>
+  window.goatcounter = {
+    no_onload: true,
+    path: function(p) { return window.location.hostname + p; }
+  };
+</script>
+<script data-goatcounter="https://jamiespages.goatcounter.com/count"
+        async
+        src="//gc.zgo.at/count.js"
+        onload="if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count(); }"></script>
 
 </body>
 </html>
