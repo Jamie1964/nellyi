@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://nellyi.com/</loc>
+    <priority>1.0</priority>
+    <changefreq>weekly</changefreq>
+    <image:image>
+      <image:loc>https://nellyi.com/photos/HERO_FILE_NAME.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://nellyi.com/beauty.html</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+    <image:image>
+      <image:loc>https://nellyi.com/photos/BEAUTY_FILE_NAME.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://nellyi.com/fashion.html</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+    <image:image>
+      <image:loc>https://nellyi.com/photos/FASHION_FILE_NAME.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://nellyi.com/gallery.html</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+    <image:image>
+      <image:loc>https://nellyi.com/photos/GALLERY_FILE_NAME.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://nellyi.com/glam.html</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+    <image:image>
+      <image:loc>https://nellyi.com/photos/GLAM_FILE_NAME.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://nellyi.com/lifestyle.html</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+    <image:image>
+      <image:loc>https://nellyi.com/photos/LIFESTYLE_FILE_NAME.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://nellyi.com/swimsuit.html</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+    <image:image>
+      <image:loc>https://nellyi.com/photos/SWIMSUIT_FILE_NAME.jpg</image:loc>
+    </image:image>
+  </url>
+
+</urlset>
